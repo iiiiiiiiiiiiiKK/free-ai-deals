@@ -41,6 +41,7 @@ button:disabled,.off{opacity:.35;cursor:not-allowed}
 .ico{width:60px;height:60px;padding:15px;margin-bottom:10px;border-radius:22px;background:var(--text);fill:none;stroke:var(--bg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ico.av{width:60px;height:60px;padding:0;border:3px solid var(--blue);object-fit:cover;border-radius:50%}
 .quick{font-size:.8em;color:var(--blue);text-decoration:none;font-weight:800;margin-left:4px;white-space:nowrap;border-bottom:1px dashed var(--blue)}
+.bauth{font-size:.55em;color:var(--blue);text-decoration:none;font-weight:800;margin-left:6px;white-space:nowrap;vertical-align:middle;border-bottom:1px dashed var(--blue)}
 .quick:hover{color:var(--text);border-bottom-color:var(--text)}
 .badge{display:table;margin-bottom:12px;padding:9px 18px;border-radius:99px;background:linear-gradient(180deg,#575d70,#2d303a);color:#fff;font-size:.85rem;font-weight:800;box-shadow:inset 0 1px 0 #ffffff55,0 6px 14px #2d303a44}
 .badge::before{content:'●';color:#3cc47c;margin-right:8px}
@@ -67,8 +68,8 @@ main>div>:nth-child(2){animation-delay:.1s}main>div>:nth-child(3){animation-dela
 #board h1{font-size:clamp(1.8rem,6vw,2.8rem);margin-bottom:6px}
 #board .sub{color:var(--mute);margin-bottom:14px;font-size:.9rem}
 #board .sub b{color:var(--blue)}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
-.bar input{flex:1;min-width:180px}
+.bar{display:flex;gap:6px;flex-wrap:nowrap;align-items:center;margin:14px 0}
+.bar input{flex:1 1 120px;width:120px;min-width:96px}
 .fbtn{min-width:78px;text-align:center;padding:8px 14px;font-size:.85rem;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--mute);cursor:pointer;font-weight:800;box-sizing:border-box}
 .fbtn.on{background:var(--blue);color:#fff;border-color:var(--blue);min-width:78px;box-sizing:border-box}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
@@ -132,7 +133,7 @@ footer a{color:var(--blue);text-decoration:none}
 </main>
 
 <section id="board" hidden>
-<h1 data-i18n="bh1">AI 羊毛<span data-i18n="bh1s">雷达。</span> <a class="quick" href="https://x.com/0xkillcoin" target="_blank" rel="noopener">@oAdam新新</a></h1>
+<h1 data-i18n="bh1">AI 羊毛<span data-i18n="bh1s">雷达。</span> <a class="bauth" href="https://x.com/0xkillcoin" target="_blank" rel="noopener">@oAdam新新</a></h1>
 <p class="sub" data-i18n="bsub">自动汇总 <b id="total">—</b> 条福利 · 数据来自 AI 优惠雷达 · 更新于 <b id="updated">—</b></p>
 <div class="bar">
 <input id="q" type="search" placeholder="搜索福利、平台、关键词…" data-ph="search" aria-label="搜索">
@@ -186,7 +187,7 @@ const I18N={
 };
 const T=(k)=>{const i=$('lang').value==='zh'?1:0;return I18N[k]?I18N[k][i]:k};
 const QUICK='<a class="quick" href="https://x.com/0xkillcoin/status/2134224973275504922" target="_blank" rel="noopener">[快速获取]</a>';
-const BH1LINK=' <a class="quick" href="https://x.com/0xkillcoin" target="_blank" rel="noopener">@oAdam新新</a>';
+const BH1LINK=' <a class="bauth" href="https://x.com/0xkillcoin" target="_blank" rel="noopener">@oAdam新新</a>';
 function applyLang(){
   document.documentElement.lang=$('lang').value==='zh'?'zh-CN':'en';
   document.querySelectorAll('[data-i18n]').forEach(el=>{
