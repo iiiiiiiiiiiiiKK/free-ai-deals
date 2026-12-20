@@ -69,8 +69,8 @@ main>div>:nth-child(2){animation-delay:.1s}main>div>:nth-child(3){animation-dela
 #board .sub b{color:var(--blue)}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
 .bar input{flex:1;min-width:180px}
-.fbtn{padding:8px 14px;font-size:.85rem;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--mute);cursor:pointer;font-weight:800}
-.fbtn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.fbtn{min-width:78px;text-align:center;padding:8px 14px;font-size:.85rem;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--mute);cursor:pointer;font-weight:800;box-sizing:border-box}
+.fbtn.on{background:var(--blue);color:#fff;border-color:var(--blue);min-width:78px;box-sizing:border-box}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .deal{background:linear-gradient(180deg,#fffffff2,#f5f8fd 55%,#e9eef7);border:1px solid #fff;border-radius:18px;padding:14px 16px;box-shadow:0 1px 0 #fff inset,0 -12px 24px #c9d5e844 inset,0 14px 30px #3b648f20;display:flex;flex-direction:column;gap:6px}
 .deal .meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.75rem}
@@ -125,15 +125,14 @@ footer a{color:var(--blue);text-decoration:none}
 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8-1"/></svg>
 <h2 data-i18n="s3">解锁福利清单</h2>
 <p id="n3" role="status"></p>
-<a class="btn blue off" id="go" aria-disabled="true" data-i18n="go">查看福利 ↓</a>
+<a class="btn blue off" id="go" aria-disabled="true" data-i18n="go">查看福利</a>
 </div>
 <div class="nav"><button id="back" type="button" data-i18n="back">← 返回</button><span class="dots" id="dots" aria-hidden="true"></span><button id="next" type="button" data-i18n="next">下一步 →</button></div>
-<p id="count"></p>
 </div>
 </main>
 
 <section id="board" hidden>
-<h1 data-i18n="bh1">AI 羊毛<span data-i18n="bh1s">雷达。</span></h1>
+<h1 data-i18n="bh1">AI 羊毛<span data-i18n="bh1s">雷达。</span> <a class="quick" href="https://x.com/0xkillcoin" target="_blank" rel="noopener">@oAdam新新</a></h1>
 <p class="sub" data-i18n="bsub">自动汇总 <b id="total">—</b> 条福利 · 数据来自 AI 优惠雷达 · 更新于 <b id="updated">—</b></p>
 <div class="bar">
 <input id="q" type="search" placeholder="搜索福利、平台、关键词…" data-ph="search" aria-label="搜索">
@@ -144,7 +143,7 @@ footer a{color:var(--blue);text-decoration:none}
 <div class="grid" id="grid"></div>
 <button class="more" id="more" data-i18n="more" hidden>加载更多 ↓</button>
 <footer>
-<span data-i18n="src">数据源：</span><a href="https://github.com/yutao8/ai-deal-radar" target="_blank" rel="noopener">AI 优惠雷达</a> · <span data-i18n="autoupdate">每日自动更新，领取前请以官方页面为准</span><br>
+<span data-i18n="autoupdate">每日自动更新，领取前请以官方页面为准</span><br>
 <a href="https://x.com/0xkillcoin" target="_blank" rel="noopener">@oAdam 新新</a>
 </footer>
 </section>
@@ -161,7 +160,7 @@ const I18N={
   s2d:['Tap the button, follow on X, then come back.','点按钮去 X 关注，然后返回本页。'],
   follow:['Follow on X','在 X 上关注'],
   s3:['Open the deals','解锁福利清单'],
-  go:['View deals ↓','查看福利 ↓'],
+  go:['View deals','查看福利'],
   back:['← Back','← 返回'],next:['Next →','下一步 →'],
   how:['How it works','玩法说明'],
   bh1:['AI free ','AI 羊毛'],bh1s:['deals.','雷达。'],
@@ -169,7 +168,7 @@ const I18N={
   search:['Search deals, platforms, keywords…','搜索福利、平台、关键词…'],
   fall:['All','全部'],fdeal:['Limited','限时'],fhot:['Expiring','即将到期'],
   more:['Load more ↓','加载更多 ↓'],
-  src:['Source: ','数据源：'],autoupdate:['Auto-updated daily. Verify on official pages before claiming.','每日自动更新，领取前请以官方页面为准'],
+  autoupdate:['Auto-updated daily. Verify on official pages before claiming.','每日自动更新，领取前请以官方页面为准'],
   accepted:['Post link accepted','链接已识别'],
   badlink:['Paste a link to an X post, like x.com/username/status/123','请粘贴 X 帖子链接，如 x.com/username/status/123'],
   needlink:['Paste an X post link first, like x.com/username/status/123','请先粘贴 X 帖子链接，如 x.com/username/status/123'],
@@ -181,13 +180,13 @@ const I18N={
   firstlink:['First paste an X post link in step 1.','请先在步骤 1 粘贴帖子链接。'],
   unlocked:['Unlocked. Tap the button below.','已解锁，点下方按钮查看。'],
   pastehint:['Press and hold the box, or use Ctrl/⌘ + V to paste.','长按输入框，或用 Ctrl/⌘ + V 粘贴。'],
-  done:['步已完成'],ofsteps:[' of 2 steps done','项已完成'],
   empty:['No matching deals.','没有匹配的福利。'],
   expired:['Expired','已过期'],days:['天'],today:['今天到期'],
   claim:['领取 ↗','领取 ↗']
 };
 const T=(k)=>{const i=$('lang').value==='zh'?1:0;return I18N[k]?I18N[k][i]:k};
 const QUICK='<a class="quick" href="https://x.com/0xkillcoin/status/2134224973275504922" target="_blank" rel="noopener">[快速获取]</a>';
+const BH1LINK=' <a class="quick" href="https://x.com/0xkillcoin" target="_blank" rel="noopener">@oAdam新新</a>';
 function applyLang(){
   document.documentElement.lang=$('lang').value==='zh'?'zh-CN':'en';
   document.querySelectorAll('[data-i18n]').forEach(el=>{
@@ -195,7 +194,7 @@ function applyLang(){
     if(!I18N[k])return;
     if(k==='h1s'||k==='bh1s')return;                       // 由父级 innerHTML 处理
     if(k==='h1'){el.innerHTML=T('h1')+'<span data-i18n="h1s">'+T('h1s')+'</span>';return}
-    if(k==='bh1'){el.innerHTML=T('bh1')+'<span data-i18n="bh1s">'+T('bh1s')+'</span>';return}
+    if(k==='bh1'){el.innerHTML=T('bh1')+'<span data-i18n="bh1s">'+T('bh1s')+'</span>'+BH1LINK;return}
     if(k==='s1d'){el.innerHTML=T('s1d')+QUICK;return}
     if(k==='bsub'){return}                                // 由 renderSub() 处理
     el.textContent=T(k);
@@ -215,7 +214,7 @@ function update(){
   go.classList.toggle('off',!open);go.setAttribute('aria-disabled',!open);
   if(open){go.removeAttribute('disabled')}else{go.setAttribute('disabled','')}
   $('l1').classList.toggle('done',a);$('l2').classList.toggle('done',b);$('l3').classList.toggle('done',open);
-  gate();$('count').textContent=(a+b)+(T('done'))+' (2)';
+  gate();
   if(open)say($('n3'),'unlocked','ok');
 }
 function check(){
@@ -246,7 +245,7 @@ $('next').onclick=()=>{
   i++;show()
 };
 function gate(){$('next').classList.toggle('off',i===0?!a:i===1?!b:!(a&&b))}
-$('go').onclick=e=>{if(!(a&&b)){e.preventDefault();say($('n3'),!a?'firstlink':'tapfollow','bad')}};
+$('go').onclick=e=>{e.preventDefault();if(a&&b){openBoard()}else{say($('n3'),!a?'firstlink':'tapfollow','bad')}};
 function openBoard(){
   $('gate').hidden=true;$('board').hidden=false;scrollTo(0,0);
   st.set('board','1');
@@ -258,7 +257,7 @@ const URLS=[
   'https://raw.githubusercontent.com/yutao8/ai-deal-radar/main/docs/catalog.json',
   'https://cdn.jsdelivr.net/gh/yutao8/ai-deal-radar@main/docs/catalog.json'
 ];
-let DATA=null,LIMIT=24,FILTER='all',QUERY='';
+let DATA=null,LIMIT=9999,FILTER='all',QUERY='';
 function renderSub(){
   const d=DATA&&DATA.generated_at?DATA.generated_at.slice(0,10):'—';
   const t=DATA?(DATA.total||DATA.items.length):'—';
@@ -307,10 +306,10 @@ function render(){
 }
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('more').onclick=()=>{LIMIT+=24;render()};
-$('q').addEventListener('input',e=>{QUERY=e.target.value.trim().toLowerCase();LIMIT=24;render()});
+$('q').addEventListener('input',e=>{QUERY=e.target.value.trim().toLowerCase();LIMIT=9999;render()});
 document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-  FILTER=b.dataset.f;LIMIT=24;render();
+  FILTER=b.dataset.f;LIMIT=9999;render();
 });
 
 /* 初始化 */
